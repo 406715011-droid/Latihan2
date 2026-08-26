@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ใบงานที่ 2: เลือกคำตอบที่ถูกต้อง — Warna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF3E7;
+    --paper:#FFFDF8;
+    --ink:#2C2620;
+    --ink-soft:#5C5346;
+    --teal:#1B4B43;
+    --teal-deep:#123531;
+    --gold:#D4A017;
+    --merah:#C0392B;
+    --line:#E4D9C4;
+    --green-ok:#2E7D4F;
+    --red-no:#C0392B;
+    --amber:#B8860B;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(212,160,23,0.08) 0, transparent 40%),
+      radial-gradient(circle at 92% 85%, rgba(27,75,67,0.08) 0, transparent 40%);
+    color:var(--ink);
+    font-family:'IBM Plex Sans Thai', sans-serif;
+    line-height:1.5;
+    padding:0 0 60px;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 20px;}
+
+  header{padding:36px 20px 26px; text-align:center;}
+  .eyebrow{font-size:12.5px; letter-spacing:.14em; color:var(--teal); font-weight:600; text-transform:uppercase; margin-bottom:10px;}
+  h1{font-family:'Fraunces', serif; font-weight:700; font-size:clamp(26px,7vw,38px); margin:0 0 6px; color:var(--teal-deep); letter-spacing:-.01em;}
+  h1 em{font-style:italic; color:var(--merah);}
+  .sub{color:var(--ink-soft); font-size:15px; max-width:480px; margin:0 auto;}
+  .swatch-strip{display:flex; justify-content:center; gap:6px; margin-top:18px; flex-wrap:wrap;}
+  .dot{width:16px;height:16px;border-radius:50%; box-shadow:0 0 0 2px var(--paper), 0 0 0 3px var(--line);}
+
+  .idfields{
+    background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:14px 18px; display:flex; flex-wrap:wrap; gap:10px 18px;
+    font-size:14px; color:var(--ink-soft); margin-bottom:24px;
+  }
+  .idfields input{border:none; border-bottom:1.5px dotted var(--line); background:transparent;
+    font-family:inherit; font-size:14px; color:var(--ink); padding:2px 4px; outline:none; min-width:80px;}
+  .idfields input:focus{border-bottom-color:var(--teal);}
+  .idfields label{display:flex; align-items:center; gap:6px;}
+
+  .instructions{
+    background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:14px 18px; font-size:13.5px; color:var(--ink-soft); margin-bottom:22px;
+  }
+  .instructions b{color:var(--teal-deep);}
+
+  .items{display:flex; flex-direction:column; gap:14px; margin-bottom:20px;}
+  .item{
+    background:var(--paper); border:1px solid var(--line); border-radius:16px;
+    padding:18px 18px 16px; position:relative; transition:box-shadow .2s ease;
+  }
+  .item.correct{box-shadow:0 0 0 2px var(--green-ok) inset;}
+  .item.incorrect{box-shadow:0 0 0 2px var(--red-no) inset;}
+  .item.unanswered{box-shadow:0 0 0 2px var(--amber) inset;}
+
+  .qhead{display:flex; gap:12px; align-items:flex-start; margin-bottom:12px;}
+  .num{
+    font-family:'Fraunces', serif; font-weight:700; font-size:15px; color:var(--teal);
+    background:var(--cream); border:1px solid var(--line); border-radius:10px;
+    width:36px;height:36px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .qtext{font-size:15.5px; color:var(--ink); padding-top:5px;}
+  .qtext b{color:var(--teal-deep);}
+
+  .options{display:flex; flex-direction:column; gap:8px; margin-left:48px;}
+  .opt{
+    display:flex; align-items:center; gap:10px;
+    border:1.5px solid var(--line); border-radius:10px;
+    padding:10px 14px; cursor:pointer; background:#fff;
+    transition:border-color .15s ease, background .15s ease;
+    font-size:14.5px;
+  }
+  .opt:hover{border-color:var(--gold); background:#FFFBF0;}
+  .opt.selected{border-color:var(--teal); background:#EEF5F3;}
+  .opt .letter{
+    font-family:'Fraunces', serif; font-weight:700; color:var(--teal);
+    width:22px; height:22px; border-radius:50%; border:1.5px solid var(--teal);
+    display:flex; align-items:center; justify-content:center; font-size:12.5px; flex-shrink:0;
+  }
+  .opt.selected .letter{background:var(--teal); color:#fff;}
+  .opt.opt-correct{border-color:var(--green-ok); background:#EAF6EE;}
+  .opt.opt-correct .letter{background:var(--green-ok); border-color:var(--green-ok); color:#fff;}
+  .opt.opt-wrong{border-color:var(--red-no); background:#FDEDEC;}
+  .opt.opt-wrong .letter{background:var(--red-no); border-color:var(--red-no); color:#fff;}
+
+  .btn-row{display:flex; gap:8px; margin:10px 0 0 48px; align-items:center;}
+  .hint-btn{
+    font-size:12px; color:var(--teal); background:none; border:1px solid var(--teal);
+    border-radius:999px; padding:5px 12px; cursor:pointer; font-family:inherit; font-weight:600;
+  }
+  .hint-btn:hover{background:var(--teal); color:#fff;}
+
+  .hint-text{
+    display:none; font-size:13px; color:var(--amber); background:#FFF7E5;
+    border-left:3px solid var(--gold); padding:7px 10px; border-radius:6px;
+    margin:8px 0 0 48px;
+  }
+  .hint-text.show{display:block;}
+
+  .feedback{
+    display:none; font-size:13.5px; border-radius:8px; padding:9px 12px;
+    line-height:1.45; margin:10px 0 0 48px;
+  }
+  .feedback.show{display:block;}
+  .feedback.ok{background:#EAF6EE; color:var(--green-ok); border-left:3px solid var(--green-ok);}
+  .feedback.no{background:#FDEDEC; color:var(--red-no); border-left:3px solid var(--red-no);}
+
+  @media (max-width:420px){
+    .options{margin-left:0;}
+    .btn-row{margin-left:0;}
+    .hint-text{margin-left:0;}
+    .feedback{margin-left:0;}
+  }
+
+  .action-bar{display:flex; gap:12px; align-items:center; justify-content:center; margin:26px 0 8px; flex-wrap:wrap;}
+  .check-btn{
+    font-family:'Fraunces', serif; font-weight:700; font-size:16px; color:#fff; background:var(--teal);
+    border:none; border-radius:999px; padding:13px 30px; cursor:pointer;
+    box-shadow:0 6px 16px rgba(27,75,67,.28); transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .check-btn:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(27,75,67,.35);}
+  .reset-btn{
+    font-family:inherit; font-size:14px; color:var(--ink-soft); background:none;
+    border:1px solid var(--line); border-radius:999px; padding:12px 22px; cursor:pointer;
+  }
+  .reset-btn:hover{border-color:var(--ink-soft);}
+
+  .score-panel{
+    text-align:center; margin:18px 0; padding:18px; border-radius:16px;
+    background:var(--paper); border:1px solid var(--line); display:none;
+  }
+  .score-panel.show{display:block;}
+  .score-num{font-family:'Fraunces', serif; font-weight:700; font-size:38px; color:var(--teal-deep);}
+  .score-msg{font-size:14.5px; color:var(--ink-soft); margin-top:4px;}
+  .score-panel.perfect{background:linear-gradient(135deg,#FFF8E6,#FAF3E7); border-color:var(--gold);}
+  .score-panel.perfect .score-num{color:var(--merah);}
+
+  .tips{margin-top:32px; background:var(--teal-deep); color:#F3EFE4; border-radius:18px; padding:22px 20px;}
+  .tips h2{font-family:'Fraunces', serif; font-size:19px; margin:0 0 4px; color:#fff; display:flex; align-items:center; gap:8px;}
+  .tips p.lead{font-size:13.5px; color:#C9D6D0; margin:0 0 16px;}
+  .tips-grid{display:flex; flex-direction:column; gap:10px;}
+  .tip-card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:12px 14px; font-size:13.5px;}
+  .tip-card b{color:var(--gold); font-family:'Fraunces', serif; font-size:14.5px;}
+  .kata-adj{margin-top:16px; background:rgba(255,255,255,.06); border:1px dashed rgba(255,255,255,.25); border-radius:12px; padding:14px; font-size:13px; color:#DCE6E1;}
+  .kata-adj .ex{margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,.15);}
+  .kata-adj .ex div{margin-bottom:4px;}
+
+  footer{text-align:center; font-size:12px; color:var(--ink-soft); opacity:.7; margin-top:30px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Ujian Kosa Kata · แบบฝึกหัดคำศัพท์</div>
+    <h1>Pilih Jawapan <em>yang Betul</em></h1>
+    <p class="sub">ใบงานที่ 2 — เรื่องสี (Warna) เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียวในแต่ละข้อ</p>
+    <div class="swatch-strip">
+      <div class="dot" style="background:#C0392B"></div>
+      <div class="dot" style="background:#2E8B57"></div>
+      <div class="dot" style="background:#F1C40F"></div>
+      <div class="dot" style="background:#2E5FA3"></div>
+      <div class="dot" style="background:#1C1C1C"></div>
+      <div class="dot" style="background:#F5F5F0"></div>
+      <div class="dot" style="background:#E8A0BC"></div>
+      <div class="dot" style="background:#6F4E37"></div>
+      <div class="dot" style="background:#8E44AD"></div>
+      <div class="dot" style="background:#E67E22"></div>
+    </div>
+  </header>
+
+  <div class="idfields">
+    <label>ชื่อ-สกุล <input type="text" placeholder="............"></label>
+    <label>ชั้น <input type="text" style="width:50px" placeholder="...."></label>
+    <label>เลขที่ <input type="text" style="width:50px" placeholder="...."></label>
+  </div>
+
+  <div class="instructions">
+    <b>คำชี้แจง:</b> ให้นักเรียนเลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว แตะตัวเลือก ก, ข, ค หรือ ง ที่ต้องการ หากไม่แน่ใจสามารถแตะ “คำใบ้ 💡” เพื่อดูตัวช่วยได้
+  </div>
+
+  <div class="items" id="items"></div>
+
+  <div class="action-bar">
+    <button class="check-btn" id="checkBtn">ตรวจคำตอบ · Semak Jawapan</button>
+    <button class="reset-btn" id="resetBtn">เริ่มใหม่</button>
+  </div>
+
+  <div class="score-panel" id="scorePanel">
+    <div class="score-num" id="scoreNum">0 / 10</div>
+    <div class="score-msg" id="scoreMsg"></div>
+  </div>
+
+  <div class="tips">
+    <h2>💡 เคล็ดลับ · Petua</h2>
+    <p class="lead">สังเกตความเชื่อมโยงเหล่านี้เพื่อเลือกคำตอบได้แม่นยำขึ้น</p>
+    <div class="tips-grid">
+      <div class="tip-card"><b>Merah jambu</b> = merah (แดง) + jambu (ชมพู่) → สีชมพู ระวังตัวลวง “Merah muda” ซึ่งไม่ใช่คำที่ใช้จริงในใบงานนี้</div>
+      <div class="tip-card"><b>Hijau</b> กับ <b>Hitam</b> ขึ้นต้นด้วย H เหมือนกัน แต่ hi-<u>jau</u> = เขียว ส่วน hi-<u>tam</u> = ดำ อย่าสลับกัน</div>
+      <div class="tip-card"><b>Ungu</b> = สีม่วง และ <b>Jingga / Oren</b> = สีส้ม เป็นคำศัพท์สีเพิ่มเติมนอกเหนือจาก 8 สีหลักที่เคยเรียน</div>
+      <div class="tip-card"><b>Coklat</b> สะกดคล้ายคำว่า “chocolate” ในภาษาอังกฤษ ช่วยให้จำสีน้ำตาลได้ง่าย</div>
+    </div>
+    <div class="kata-adj">
+      <b style="color:#fff; font-family:'Fraunces',serif;">รู้เพิ่ม: คำบอกสีคือ Kata Adjektif</b><br>
+      คำศัพท์สีทุกคำในใบงานนี้จัดเป็น <b style="color:var(--gold)">Kata Adjektif</b> (คำคุณศัพท์) เพราะใช้บอกลักษณะหรือคุณสมบัติของสิ่งที่กล่าวถึง เช่น สี ขนาด สภาพ หรือความรู้สึก ไม่ใช่ตัวบุคคล สิ่งของ หรือการกระทำ
+      <div class="ex">
+        <div>🔴 <b style="color:var(--gold)">Baju</b> เป็น <i>Kata Nama</i> แปลว่า “เสื้อ” — ส่วนคำที่บอกลักษณะของเสื้อคือ <b style="color:var(--gold)">merah</b> (สีแดง) ซึ่งเป็น Kata Adjektif</div>
+        <div>🔴 <b style="color:var(--gold)">Berasa</b> เป็น <i>Kata Kerja</i> (คำกริยา) แปลว่า “รู้สึก” — ส่วน <b style="color:var(--gold)">gembira</b> ที่บอกความรู้สึกต่างหาก จึงเป็น Kata Adjektif แปลว่า “มีความสุข/ดีใจ”</div>
+        <div>🟢 หากตอบถูก: <b style="color:var(--gold)">Betul!</b> gembira เป็น Kata Adjektif jenis Perasaan หมายถึง “มีความสุข/ดีใจ”</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>ใบงานที่ 2 · เลือกคำตอบที่ถูกต้อง (Warna) — สร้างเป็นแบบฝึกหัดโต้ตอบ</footer>
+</div>
+
+<script>
+const LETTERS = ['ก','ข','ค','ง'];
+
+const DATA = [
+  {
+    q:'คำว่า "Merah" ในภาษามลายูตรงกับสีใดในภาษาไทย?',
+    opts:['สีฟ้า','สีแดง','สีเขียว','สีเหลือง'],
+    correct:1,
+    hint:'Merah เป็นคำศัพท์สีที่พบบ่อยที่สุดคำหนึ่ง และเป็นส่วนหนึ่งของคำว่า “Merah jambu” (สีชมพู) ด้วย'
+  },
+  {
+    q:'สีเขียว ในภาษามลายูตรงกับคำศัพท์ข้อใด?',
+    opts:['Hijau','Hitam','Kuning','Putih'],
+    correct:0,
+    hint:'ขึ้นต้นด้วย H-i แล้วตามด้วย “jau” — ระวังอย่าสับสนกับ Hitam ที่แปลว่าสีดำ'
+  },
+  {
+    q:'หากต้องการบอกว่าสิ่งของนี้มี "สีเหลือง" ต้องใช้คำศัพท์ภาษามลายูว่าอย่างไร?',
+    opts:['Merah','Biru','Kuning','Coklat'],
+    correct:2,
+    hint:'ขึ้นต้นด้วย K และมี “ning” เป็นสีของกล้วยสุกหรือดอกไม้สีเหลือง'
+  },
+  {
+    q:'คำว่า "Biru" หมายถึงสีอะไร?',
+    opts:['สีน้ำตาล','สีชมพู','สีดำ','สีฟ้า / สีน้ำเงิน'],
+    correct:3,
+    hint:'เป็นคำสั้น 4 ตัวอักษร ขึ้นต้นด้วย B ออกเสียงคล้าย “บี-รู”'
+  },
+  {
+    q:'คำศัพท์ภาษามลายูข้อใดมีความหมายตรงกับ "สีดำ"',
+    opts:['Putih','Hitam','Merah jambu','Hijau'],
+    correct:1,
+    hint:'ขึ้นต้นด้วย H-i เหมือน Hijau แต่ลงท้ายด้วย “tam” แทน'
+  },
+  {
+    q:'คำว่า "Putih" ในภาษามลายูตรงกับสีใด?',
+    opts:['สีขาว','สีดำ','สีเขียว','สีฟ้า'],
+    correct:0,
+    hint:'ขึ้นต้นด้วย P ออกเสียงคล้าย “ปู-เตะฮ์” เป็นสีของเมฆหรือกระดาษ'
+  },
+  {
+    q:'สีชมพู ในภาษามลายูเรียกว่าอย่างไร?',
+    opts:['Merah muda','Merah jambu','Coklat','Kuning'],
+    correct:1,
+    hint:'เป็นคำประสม 2 คำ: merah (แดง) + jambu (ชมพู่ ผลไม้สีชมพู) — ไม่ใช่ “Merah muda” ซึ่งเป็นคำในภาษาอินโดนีเซีย'
+  },
+  {
+    q:'คำว่า "Coklat" ตรงกับสีใดในภาษาไทย?',
+    opts:['สีเหลือง','สีเขียว','สีน้ำตาล','สีส้ม'],
+    correct:2,
+    hint:'สะกดใกล้เคียงกับคำว่า “chocolate” ในภาษาอังกฤษมาก'
+  },
+  {
+    q:'คำว่า "Ungu" ในภาษามลายู หมายถึงสีใด?',
+    opts:['สีม่วง','สีส้ม','สีเทา','สีทอง'],
+    correct:0,
+    hint:'เป็นคำศัพท์สีที่ไม่อยู่ใน 8 สีหลักของใบงานที่ 1 ลองเทียบกับสีของดอกลาเวนเดอร์หรือมะเขือม่วง'
+  },
+  {
+    q:'คำว่า "Jingga" (หรือ Oren) ตรงกับสีใดในภาษาไทย?',
+    opts:['สีส้ม','สีฟ้า','สีเขียว','สีน้ำตาล'],
+    correct:0,
+    hint:'“Oren” ออกเสียงใกล้เคียงกับคำว่า “orange” ในภาษาอังกฤษ ส่วน “Jingga” เป็นคำมลายูดั้งเดิม'
+  }
+];
+
+let userAnswers = new Array(DATA.length).fill(null);
+
+const itemsEl = document.getElementById('items');
+
+function buildItems(){
+  itemsEl.innerHTML = '';
+  DATA.forEach((d,i)=>{
+    const item = document.createElement('div');
+    item.className = 'item';
+    item.id = 'item-'+i;
+
+    const optsHtml = d.opts.map((opt,j)=>`
+      <div class="opt" data-idx="${i}" data-opt="${j}">
+        <span class="letter">${LETTERS[j]}</span>
+        <span>${opt}</span>
+      </div>
+    `).join('');
+
+    item.innerHTML = `
+      <div class="qhead">
+        <div class="num">${i+1}</div>
+        <div class="qtext">${d.q}</div>
+      </div>
+      <div class="options">${optsHtml}</div>
+      <div class="btn-row">
+        <button class="hint-btn" data-idx="${i}">คำใบ้ 💡</button>
+      </div>
+      <div class="hint-text" id="hint-${i}">${d.hint}</div>
+      <div class="feedback" id="fb-${i}"></div>
+    `;
+    itemsEl.appendChild(item);
+  });
+
+  itemsEl.querySelectorAll('.opt').forEach(o=>{
+    o.addEventListener('click', ()=>{
+      const idx = parseInt(o.dataset.idx);
+      const optIdx = parseInt(o.dataset.opt);
+      selectOption(idx, optIdx);
+    });
+  });
+  itemsEl.querySelectorAll('.hint-btn').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.getElementById('hint-'+b.dataset.idx).classList.toggle('show');
+    });
+  });
+}
+
+function selectOption(idx, optIdx){
+  userAnswers[idx] = optIdx;
+  const item = document.getElementById('item-'+idx);
+  item.classList.remove('correct','incorrect','unanswered');
+  item.querySelectorAll('.opt').forEach((o,j)=>{
+    o.classList.toggle('selected', j===optIdx);
+    o.classList.remove('opt-correct','opt-wrong');
+  });
+  const fb = document.getElementById('fb-'+idx);
+  fb.classList.remove('show','ok','no');
+  fb.innerHTML = '';
+}
+
+function checkAnswers(){
+  let correctCount = 0;
+  DATA.forEach((d,i)=>{
+    const item = document.getElementById('item-'+i);
+    const fb = document.getElementById('fb-'+i);
+    item.classList.remove('correct','incorrect','unanswered');
+    fb.classList.remove('ok','no');
+
+    const opts = item.querySelectorAll('.opt');
+    opts.forEach((o,j)=>{
+      o.classList.remove('opt-correct','opt-wrong');
+    });
+
+    if(userAnswers[i] === null){
+      item.classList.add('unanswered');
+      fb.classList.add('no','show');
+      fb.innerHTML = `🟡 ยังไม่ได้เลือกคำตอบ — ลองแตะตัวเลือก ก, ข, ค หรือ ง ที่คิดว่าถูกต้อง`;
+      opts[d.correct].classList.add('opt-correct');
+      return;
+    }
+
+    if(userAnswers[i] === d.correct){
+      correctCount++;
+      item.classList.add('correct');
+      opts[d.correct].classList.add('opt-correct');
+      fb.classList.add('ok','show');
+      fb.innerHTML = `🟢 Betul! คำตอบที่เลือกเป็น <b>Kata Adjektif</b> เพราะใช้บอกสี (Warna) ซึ่งเป็นลักษณะของสิ่งที่กล่าวถึง`;
+    } else {
+      item.classList.add('incorrect');
+      opts[userAnswers[i]].classList.add('opt-wrong');
+      opts[d.correct].classList.add('opt-correct');
+      fb.classList.add('no','show');
+      fb.innerHTML = `🔴 Belum tepat. ลองถามว่า “คำนี้ใช้บอกสีอะไร?” — คำตอบที่ถูกต้องคือ <b>${LETTERS[d.correct]}. ${d.opts[d.correct]}</b>`;
+    }
+  });
+
+  showScore(correctCount);
+}
+
+function showScore(correctCount){
+  const panel = document.getElementById('scorePanel');
+  const num = document.getElementById('scoreNum');
+  const msg = document.getElementById('scoreMsg');
+  panel.classList.add('show');
+  num.textContent = `${correctCount} / ${DATA.length}`;
+  panel.classList.remove('perfect');
+
+  if(correctCount === DATA.length){
+    panel.classList.add('perfect');
+    msg.innerHTML = '🎉 Tahniah! Semua jawapan betul! คุณสามารถระบุ Kata Adjektif บอกสีได้ถูกต้องทั้งหมด';
+  } else if(correctCount >= DATA.length * 0.6){
+    msg.innerHTML = '🟡 Cuba lagi sikit! ใกล้ครบแล้ว ลองเปิดคำใบ้ในข้อที่ยังผิดแล้วลองใหม่อีกครั้ง';
+  } else {
+    msg.innerHTML = '🔴 Belum tepat. ลองอ่านเคล็ดลับด้านล่างช่วยจำคำศัพท์อีกครั้ง';
+  }
+  panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function resetAll(){
+  userAnswers = new Array(DATA.length).fill(null);
+  buildItems();
+  document.getElementById('scorePanel').classList.remove('show','perfect');
+}
+
+document.getElementById('checkBtn').addEventListener('click', checkAnswers);
+document.getElementById('resetBtn').addEventListener('click', resetAll);
+
+buildItems();
+</script>
+</body>
+</html>
